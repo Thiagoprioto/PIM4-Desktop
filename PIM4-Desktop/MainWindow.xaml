@@ -1,0 +1,110 @@
+﻿<Window x:Class="PIM4_Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:PIM4_Desktop"
+        Title="Simulated Support - WPF" Height="700" Width="1000">
+    <Grid Margin="12">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*"/>
+            <ColumnDefinition Width="2*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="160"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Orientation="Horizontal" Grid.ColumnSpan="2" Margin="0,0,0,10">
+            <TextBlock Text="Sistema Simulado de Chamados" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <TextBlock Text="{Binding StatusMessage}" Margin="20,0,0,0" VerticalAlignment="Center" Foreground="Gray"/>
+        </StackPanel>
+
+        <!-- Lista de chamados -->
+        <GroupBox Header="Chamados" Grid.Row="1" Grid.Column="0" Margin="0,0,10,0">
+            <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="6">
+                    <Button Content="Novo Chamado" Command="{Binding NewTicketCommand}" Margin="0,0,8,0"/>
+                    <Button Content="Gerar 10 Simulados" Command="{Binding SeedCommand}" Margin="0,0,8,0"/>
+                    <TextBox Width="220" Text="{Binding FilterText, UpdateSourceTrigger=PropertyChanged}" Foreground="Gray">
+                        <TextBox.Style>
+                            <Style TargetType="TextBox">
+                                <Style.Triggers>
+                                    <Trigger Property="IsKeyboardFocused" Value="True">
+                                        <Setter Property="Foreground" Value="Black"/>
+                                    </Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBox.Style>
+                    </TextBox>
+                    <ComboBox Width="140" Margin="8,0,0,0" SelectedItem="{Binding SelectedFilterStatus}" >
+                        <ComboBoxItem>Todos</ComboBoxItem>
+                        <ComboBoxItem>Aberto</ComboBoxItem>
+                        <ComboBoxItem>Em Progresso</ComboBoxItem>
+                        <ComboBoxItem>Resolvido</ComboBoxItem>
+                    </ComboBox>
+                </StackPanel>
+
+                <DataGrid ItemsSource="{Binding FilteredTickets}" AutoGenerateColumns="False" CanUserAddRows="False"
+                          SelectedItem="{Binding SelectedTicket}" Margin="6" IsReadOnly="True">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                        <DataGridTextColumn Header="Título" Binding="{Binding Title}" Width="*"/>
+                        <DataGridTextColumn Header="Solicitante" Binding="{Binding Requester}" Width="120"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="110"/>
+                        <DataGridTextColumn Header="Criado" Binding="{Binding CreatedAt}" Width="150"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </GroupBox>
+
+        <!-- Painel detalhe / ações -->
+        <GroupBox Header="Detalhe do Chamado" Grid.Row="1" Grid.Column="1">
+            <Grid Margin="6">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Orientation="Vertical" Grid.Row="0">
+                    <TextBlock Text="{Binding SelectedTicket.Title}" FontSize="16" FontWeight="Bold"/>
+                    <TextBlock Text="Descrição:" FontWeight="Bold" Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <TextBox Grid.Row="1" Text="{Binding SelectedTicket.Description}" TextWrapping="Wrap" AcceptsReturn="True" IsReadOnly="True" VerticalScrollBarVisibility="Auto"/>
+
+                <StackPanel Grid.Row="2" Orientation="Vertical" Margin="0,8,0,0">
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,0,0,6">
+                        <Button Content="Pedir Sugestão (IA Simulada)" Command="{Binding AskAiCommand}" IsEnabled="{Binding SelectedTicketNotNull}" Margin="0,0,8,0"/>
+                        <Button Content="Iniciar Resolução" Command="{Binding StartResolveCommand}" IsEnabled="{Binding CanStartResolve}" Margin="0,0,8,0"/>
+                        <Button Content="Marcar Resolvido" Command="{Binding MarkResolvedCommand}" IsEnabled="{Binding CanMarkResolved}" />
+                    </StackPanel>
+
+                    <TextBlock Text="Sugestões (IA):" FontWeight="Bold" />
+                    <ListBox ItemsSource="{Binding SelectedTicket.Suggestions}" Height="80"/>
+
+                    <ProgressBar Height="18" Margin="0,6,0,0" Minimum="0" Maximum="100" Value="{Binding SelectedTicket.Progress}" />
+                    <TextBlock Text="{Binding SelectedTicket.Progress, StringFormat='Progresso: {0}%'}" />
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+
+        <!-- Logs / relatório simples -->
+        <GroupBox Header="Logs / Atividades (Simulado)" Grid.Row="2" Grid.ColumnSpan="2" Margin="0,10,0,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="3*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+                <ListBox ItemsSource="{Binding Logs}" Grid.Column="0" Margin="6"/>
+
+                <StackPanel Grid.Column="1" Margin="6">
+                    <TextBlock Text="Relatório Simples" FontWeight="Bold"/>
+                    <TextBlock Text="{Binding ReportSummary}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+                    <Button Content="Exportar Relatório (simulado)" Command="{Binding ExportReportCommand}" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
