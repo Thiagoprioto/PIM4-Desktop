@@ -1,0 +1,24 @@
+﻿<Window x:Class="PIM4_Desktop.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Login Técnico - Help-me" Height="350" Width="400" 
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#f4f4f4">
+    <Grid Margin="30">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="Acesso Técnico" FontSize="22" FontWeight="Bold" Foreground="#311e6f" HorizontalAlignment="Center" Margin="0,0,0,25"/>
+
+            <TextBlock Text="E-mail" Foreground="#555" Margin="0,0,0,5"/>
+            <TextBox x:Name="txtEmail" Height="30" Padding="5" Margin="0,0,0,15"/>
+
+            <TextBlock Text="Senha" Foreground="#555" Margin="0,0,0,5"/>
+            <PasswordBox x:Name="txtSenha" Height="30" Padding="5" Margin="0,0,0,25"/>
+
+            <Button x:Name="btnLogin" Content="ENTRAR" Height="40" 
+                    Background="#764dfc" Foreground="White" FontWeight="Bold" 
+                    BorderThickness="0" Click="BtnLogin_Click" Cursor="Hand"/>
+
+            <TextBlock x:Name="txtStatus" Margin="0,15,0,0" Foreground="#e74c3c" 
+                       HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center"/>
+        </StackPanel>
+    </Grid>
+</Window>

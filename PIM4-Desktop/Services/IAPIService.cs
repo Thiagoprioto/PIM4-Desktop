@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace PIM4_Desktop.Services
 {
-    public interface ISupportService
+    public interface IAPIService
     {
         Task<List<Ticket>> GetAllAsync();
         Task<Ticket> CreateAsync(Ticket t);
