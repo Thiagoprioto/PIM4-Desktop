@@ -12,5 +12,6 @@ namespace PIM4_Desktop.Services
         Task<Ticket> UpdateAsync(Ticket t);
         Task<List<string>> AskAiSuggestionsAsync(Ticket t);
         Task SimulateProgressAsync(Ticket t, System.IProgress<int> progress);
+        Task<bool> RegisterUserAsync(string nome, string email, string senha, string perfil, int idDepartamento);
     }
 }

@@ -53,6 +53,7 @@ namespace PIM4_Desktop.ViewModels
             RefreshCommand = new RelayCommand(async _ => await LoadAsync());
             ExportReportCommand = new RelayCommand(_ => ExportReport());
 
+
             _ = LoadAsync();
         }
 

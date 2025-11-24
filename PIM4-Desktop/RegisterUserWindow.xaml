@@ -1,0 +1,25 @@
+﻿<Window x:Class="PIM4_Desktop.RegisterUserWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Cadastrar Usuário" Height="450" Width="400" WindowStartupLocation="CenterScreen">
+    <StackPanel Margin="20">
+        <TextBlock Text="Novo Usuário" FontSize="20" FontWeight="Bold" Margin="0,0,0,20"/>
+
+        <TextBlock Text="Nome:"/>
+        <TextBox x:Name="txtNome" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Email:"/>
+        <TextBox x:Name="txtEmail" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Senha:"/>
+        <PasswordBox x:Name="txtSenha" Margin="0,0,0,10"/>
+
+        <TextBlock Text="Perfil:"/>
+        <ComboBox x:Name="cmbPerfil" Margin="0,0,0,10">
+            <ComboBoxItem Content="Colaborador" IsSelected="True"/>
+            <ComboBoxItem Content="Tecnico"/>
+        </ComboBox>
+
+        <Button Content="Cadastrar" Click="BtnCadastrar_Click" Height="40" Background="#764dfc" Foreground="White"/>
+    </StackPanel>
+</Window>

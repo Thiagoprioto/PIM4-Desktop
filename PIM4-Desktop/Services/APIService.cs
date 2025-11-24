@@ -147,5 +147,28 @@ namespace PIM4_Desktop.Services
                 _ => "Outro"
             };
         }
+
+        public async Task<bool> RegisterUserAsync(string nome, string email, string senha, string perfil, int idDepartamento)
+        {
+            try
+            {
+                var novoUsuario = new
+                {
+                    Nome = nome,
+                    Email = email,
+                    Senha = senha,
+                    Perfil = perfil,
+                    IdDepartamento = idDepartamento
+                };
+
+                var response = await _client.PostAsJsonAsync("/api/Auth/register", novoUsuario);
+
+                return response.IsSuccessStatusCode;
+            }
+            catch
+            {
+                return false;
+            }
+        }
     }
 }
