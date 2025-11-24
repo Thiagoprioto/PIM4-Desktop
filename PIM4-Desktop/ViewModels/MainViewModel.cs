@@ -7,6 +7,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 
 namespace PIM4_Desktop.ViewModels
 {
@@ -42,6 +43,8 @@ namespace PIM4_Desktop.ViewModels
         public RelayCommand MarkResolvedCommand { get; }
         public RelayCommand RefreshCommand { get; }
         public RelayCommand ExportReportCommand { get; }
+        public RelayCommand CreateCollaboratorCommand { get; }
+        public RelayCommand CreateUserCommand { get; }
 
         public MainViewModel(IAPIService service)
         {
@@ -53,8 +56,24 @@ namespace PIM4_Desktop.ViewModels
             RefreshCommand = new RelayCommand(async _ => await LoadAsync());
             ExportReportCommand = new RelayCommand(_ => ExportReport());
 
+            CreateCollaboratorCommand = new RelayCommand(_ => OpenRegisterWindow("Colaborador"));
+            CreateUserCommand = new RelayCommand(_ => OpenRegisterWindow("Tecnico"));
 
             _ = LoadAsync();
+        }
+
+        private void OpenRegisterWindow(string perfilPadrao)
+        {
+            if (_service is Services.APIService apiService)
+            {
+                var registerWindow = new RegisterUserWindow(apiService);
+                registerWindow.SetDefaultProfile(perfilPadrao);
+                registerWindow.ShowDialog();
+            }
+            else
+            {
+                MessageBox.Show("Cadastro indisponível no modo simulado.");
+            }
         }
 
         public bool CanStartResolve => SelectedTicket != null && SelectedTicket.Status != "Resolvido" && SelectedTicket.Status != "Em Progresso";
@@ -113,10 +132,8 @@ namespace PIM4_Desktop.ViewModels
         private async Task StartResolveAsync()
         {
             if (SelectedTicket == null) return;
-
             SelectedTicket.Status = "Em Progresso";
             SelectedTicket.Progress = 50;
-
             try
             {
                 await _service.UpdateAsync(SelectedTicket);
@@ -127,7 +144,6 @@ namespace PIM4_Desktop.ViewModels
             {
                 StatusMessage = "Erro ao atualizar status.";
             }
-
             RefreshFilter();
             UpdateCommandStates();
         }
@@ -135,10 +151,8 @@ namespace PIM4_Desktop.ViewModels
         private async Task MarkResolvedAsync()
         {
             if (SelectedTicket == null) return;
-
             SelectedTicket.Status = "Resolvido";
             SelectedTicket.Progress = 100;
-
             try
             {
                 await _service.UpdateAsync(SelectedTicket);
@@ -149,7 +163,6 @@ namespace PIM4_Desktop.ViewModels
             {
                 StatusMessage = "Erro ao finalizar.";
             }
-
             RefreshFilter();
             UpdateCommandStates();
         }
@@ -158,17 +171,13 @@ namespace PIM4_Desktop.ViewModels
         {
             FilteredTickets.Clear();
             var q = Tickets.AsEnumerable();
-
             if (!string.IsNullOrWhiteSpace(FilterText))
                 q = q.Where(t => (t.Title ?? "").IndexOf(FilterText, StringComparison.OrdinalIgnoreCase) >= 0
                               || (t.Description ?? "").IndexOf(FilterText, StringComparison.OrdinalIgnoreCase) >= 0);
-
             if (SelectedFilterStatus != "Todos")
                 q = q.Where(t => t.Status == SelectedFilterStatus);
-
             foreach (var t in q.OrderByDescending(x => x.CreatedAt))
                 FilteredTickets.Add(t);
-
             OnPropertyChanged(nameof(ReportSummary));
         }
 
@@ -189,16 +198,13 @@ namespace PIM4_Desktop.ViewModels
             {
                 var pdfService = new Services.PdfReportService();
                 var listaParaImprimir = FilteredTickets.ToList();
-
                 if (listaParaImprimir.Count == 0)
                 {
                     StatusMessage = "A lista está vazia. Nada para exportar.";
                     return;
                 }
-
                 StatusMessage = "Gerando PDF...";
                 pdfService.GeneratePdf(listaParaImprimir, ReportSummary);
-
                 StatusMessage = "Sucesso! PDF salvo na Área de Trabalho.";
                 Logs.Add($"[{DateTime.Now:T}] Relatório PDF gerado com {listaParaImprimir.Count} itens.");
             }

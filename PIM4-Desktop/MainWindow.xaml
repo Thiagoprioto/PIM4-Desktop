@@ -233,6 +233,17 @@
                     <TextBlock Text="{Binding ReportSummary}" VerticalAlignment="Center" 
                                Foreground="{StaticResource TextDark}" FontWeight="Bold" Margin="0,0,15,0"/>
 
+                    <Button Content="+ Colaborador" 
+                            Command="{Binding CreateCollaboratorCommand}" 
+                            Background="#ce3e99" 
+                            Foreground="White"
+                            FontSize="12" 
+                            FontWeight="SemiBold"
+                            Padding="12,6" 
+                            Margin="25,0,5,0" 
+                            VerticalAlignment="Center"
+                            ToolTip="Cadastrar novo colaborador"/>
+
                     <Button Content="📄 Exportar Relatório PDF" 
                             Command="{Binding ExportReportCommand}" 
                             Background="#ce3e99" 

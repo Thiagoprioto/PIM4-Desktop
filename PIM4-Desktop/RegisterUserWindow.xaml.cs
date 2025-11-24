@@ -4,16 +4,31 @@ using System.Windows.Controls;
 
 namespace PIM4_Desktop
 {
-
     public partial class RegisterUserWindow : Window
     {
-        private readonly APIService _service;
+        private readonly IAPIService _service;
 
-        public RegisterUserWindow(APIService service)
+        // Construtor recebe a interface IAPIService
+        public RegisterUserWindow(IAPIService service)
         {
             InitializeComponent();
             _service = service;
         }
+
+        // --- ESTE É O MÉTODO QUE ESTAVA FALTANDO ---
+        public void SetDefaultProfile(string perfil)
+        {
+            // Procura no ComboBox o item que tem o texto igual ao perfil ("Tecnico" ou "Colaborador")
+            foreach (ComboBoxItem item in cmbPerfil.Items)
+            {
+                if (item.Content.ToString() == perfil)
+                {
+                    cmbPerfil.SelectedItem = item;
+                    break;
+                }
+            }
+        }
+        // --------------------------------------------
 
         private async void BtnCadastrar_Click(object sender, RoutedEventArgs e)
         {
@@ -31,6 +46,7 @@ namespace PIM4_Desktop
                 perfil = selectedItem.Content.ToString();
             }
 
+            // Regra: Tecnico = 1, Colaborador = 2
             int depId = (perfil == "Tecnico") ? 1 : 2;
 
             var btn = sender as Button;
@@ -40,6 +56,7 @@ namespace PIM4_Desktop
                 btn.IsEnabled = false;
             }
 
+            // Chama o serviço de registro
             bool sucesso = await _service.RegisterUserAsync(txtNome.Text, txtEmail.Text, txtSenha.Password, perfil, depId);
 
             if (btn != null)
@@ -55,7 +72,7 @@ namespace PIM4_Desktop
             }
             else
             {
-                MessageBox.Show("Erro ao cadastrar usuário.\nVerifique se o e-mail já existe ou se o servidor está online.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Erro ao cadastrar usuário.\nVerifique se o e-mail já existe.", "Erro", MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 
